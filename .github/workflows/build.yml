@@ -12,6 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract Source ZIP
+        run: |
+          unzip -o ScoreSurvival_v3_0_RiskAudit_OneUpload.zip -x ".github/*"
+          ls -la
+          test -f settings.gradle
+          test -f tests/engine.test.js
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
